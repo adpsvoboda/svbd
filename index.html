@@ -4,10 +4,250 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SVOBODA // OSINT</title>
-    <!-- Подключение шрифтов -->
     <link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-    <!-- Подключение стилей -->
-    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-main: #e0e0e0;
+            --text-dim: #888888;
+            --border-color: #333333;
+            --accent: #ffffff;
+            --panel-bg: #0a0a0a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Share Tech Mono', monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+            user-select: none;
+            line-height: 1.4;
+        }
+        #matrix-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: -1;
+            opacity: 0.15; 
+            pointer-events: none;
+        }
+        .navbar {
+            display: flex;
+            align-items: center;
+            padding: 15px 40px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.7); 
+            backdrop-filter: blur(5px);
+        }
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 10px; 
+            font-weight: bold;
+            font-size: 16px;
+            color: var(--accent);
+        }
+        .main-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            padding: 60px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            flex: 1;
+            width: 100%;
+            z-index: 10;
+        }
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding-top: 40px;
+        }
+        .hero-subtitle {
+            font-size: 14px;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        .title-wrapper {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        .drag-letter {
+            font-family: 'VT323', monospace;
+            font-size: 8rem;
+            line-height: 0.8;
+            color: var(--accent);
+            cursor: grab;
+            display: inline-block;
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        .drag-letter.pressed {
+            cursor: grabbing;
+            transform: scale(1.2, 0.8);
+            transition: none;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+        }
+        .blinking-cursor {
+            font-family: 'VT323', monospace;
+            font-size: 8rem;
+            line-height: 0.8;
+            animation: blink 1s step-end infinite;
+            color: var(--accent);
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .hero-description {
+            font-size: 16px;
+            color: var(--text-main);
+            max-width: 600px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+        .action-buttons { display: flex; gap: 20px; }
+        .search-bar {
+            display: flex;
+            border: 1px solid var(--border-color);
+            background: #000;
+            width: 100%;
+            max-width: 500px;
+        }
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-family: 'Share Tech Mono', monospace;
+            padding: 12px 15px;
+            font-size: 16px;
+            width: 100%;
+            outline: none;
+            cursor: pointer;
+        }
+        .search-bar .btn-scan {
+            background: var(--accent);
+            color: #000;
+            border: none;
+            padding: 0 25px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .search-bar .btn-scan:hover { background: #ccc; }
+        .team-panel {
+            border: 1px solid var(--border-color);
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .team-panel.scanning {
+            border-color: #ffffff;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2), inset 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 12px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .panel-body { padding: 20px; }
+        .team-section-title {
+            font-size: 14px;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 5px;
+        }
+        .team-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        .team-list a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 14px;
+            padding: 4px 8px;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+        }
+        .team-list a::before { content: '> '; color: var(--text-dim); }
+        .team-list a:hover {
+            background: #111;
+            border-color: var(--border-color);
+            color: var(--accent);
+        }
+        .long-tail-grid {
+            display: grid; 
+            grid-template-columns: repeat(10, 1fr); 
+            gap: 2px; 
+            opacity: 0.5;
+        }
+        .about-block {
+            border-top: 1px solid var(--border-color);
+            padding: 20px;
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+        .about-block p { margin-bottom: 10px; }
+        .about-block a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-decoration-style: dashed;
+        }
+        .about-block a:hover { text-decoration-style: solid; }
+        #drag-svg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 50;
+        }
+        #drag-line {
+            stroke: var(--accent);
+            stroke-width: 1px;
+            stroke-dasharray: 4 4;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        @media (max-width: 1024px) {
+            .main-container { grid-template-columns: 1fr; }
+            .drag-letter, .blinking-cursor { font-size: 6rem; }
+        }
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 20px; }
+            .main-container { padding: 30px 20px; }
+            .drag-letter, .blinking-cursor { font-size: 4rem; }
+            .team-list { grid-template-columns: 1fr; }
+            .search-bar { flex-direction: column; }
+            .search-bar .btn-scan { padding: 12px; }
+        }
+    </style>
 </head>
 <body>
 
@@ -16,17 +256,13 @@
         <line id="drag-line" x1="0" y1="0" x2="0" y2="0" />
     </svg>
 
-    <!-- Навигация -->
     <nav class="navbar">
         <div class="nav-left">
             <span>//</span> Svoboda
         </div>
     </nav>
 
-    <!-- Основной контент -->
     <main class="main-container">
-        
-        <!-- Левая часть -->
         <div class="hero-left">
             <div class="hero-subtitle">LIVE COMMUNITY // ALWAYS WATCHING</div>
             
@@ -55,7 +291,6 @@
             </div>
         </div>
 
-        <!-- Правая часть (Панель) -->
         <div class="team-panel" id="team-panel">
             <div class="panel-header">
                 <span>READY 0000 / 1098</span>
@@ -87,7 +322,6 @@
                     <span>LONG TAIL</span>
                     <span>ENDLESS</span>
                 </div>
-                <!-- Полоски -->
                 <div class="long-tail-grid">
                     <div style="height: 8px; background: #555;"></div><div style="height: 8px; background: #333;"></div><div style="height: 8px; background: #555;"></div><div style="height: 8px; background: #333;"></div><div style="height: 8px; background: #555;"></div><div style="height: 8px; background: #333;"></div><div style="height: 8px; background: #555;"></div><div style="height: 8px; background: #333;"></div><div style="height: 8px; background: #555;"></div><div style="height: 8px; background: #333;"></div>
                     <div style="height: 8px; background: #333;"></div><div style="height: 8px; background: #555;"></div><div style="height: 8px; background: #333;"></div><div style="height: 8px; background: #555;"></div><div style="height: 8px; background: #333;"></div><div style="height: 8px; background: #555;"></div><div style="height: 8px; background: #333;"></div><div style="height: 8px; background: #555;"></div><div style="height: 8px; background: #333;"></div><div style="height: 8px; background: #555;"></div>
@@ -102,10 +336,92 @@
                 <p>Discord: <a href="https://discord.gg/Svoboda" target="_blank">discord.gg/Svoboda</a></p>
             </div>
         </div>
-
     </main>
 
-    <!-- Подключение скриптов -->
-    <script src="script.js"></script>
+    <script>
+        const canvas = document.getElementById('matrix-bg');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン{}[]()<>/\\|&$#@!%^*+=_-';
+        const words = ['sudo', 'root', 'access', '0x1F', 'code', 'hack', 'system', 'SELECT', 'DROP', 'NULL', 'admin', 'encrypt', 'curl', 'bash', 'ssh', 'ping', 'trace', 'whoami', 'exit'];
+
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+        for(let x = 0; x < columns; x++) { drops[x] = 1; }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.font = fontSize + 'px "Share Tech Mono", monospace';
+
+            for(let i = 0; i < drops.length; i++) {
+                const text = Math.random() > 0.9 
+                    ? words[Math.floor(Math.random() * words.length)] 
+                    : chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillStyle = Math.random() > 0.95 ? '#ffffff' : 'rgba(255, 255, 255, 0.6)';
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) { drops[i] = 0; }
+                drops[i]++; 
+            }
+        }
+        setInterval(drawMatrix, 50);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        const scanBtn = document.getElementById('scan-btn');
+        const teamPanel = document.getElementById('team-panel');
+        scanBtn.addEventListener('click', () => {
+            teamPanel.classList.add('scanning');
+            setTimeout(() => { teamPanel.classList.remove('scanning'); }, 800);
+        });
+
+        const letters = document.querySelectorAll('.drag-letter');
+        const dragLine = document.getElementById('drag-line');
+        let activeLetter = null, startX, startY;
+
+        letters.forEach(letter => {
+            letter.addEventListener('pointerdown', (e) => {
+                if (e.button !== 0) return; 
+                activeLetter = letter;
+                startX = e.clientX;
+                startY = e.clientY;
+                activeLetter.classList.add('pressed');
+                activeLetter.setPointerCapture(e.pointerId);
+                
+                const rect = letter.getBoundingClientRect();
+                dragLine.setAttribute('x1', rect.left + rect.width / 2);
+                dragLine.setAttribute('y1', rect.top + rect.height / 2);
+                dragLine.setAttribute('x2', e.clientX);
+                dragLine.setAttribute('y2', e.clientY);
+                dragLine.style.opacity = '1';
+            });
+
+            letter.addEventListener('pointermove', (e) => {
+                if (activeLetter !== letter) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                letter.style.transform = `translate(${dx}px, ${dy}px) scale(1.2, 0.8)`;
+                dragLine.setAttribute('x2', e.clientX);
+                dragLine.setAttribute('y2', e.clientY);
+            });
+
+            const resetLetter = () => {
+                if (activeLetter !== letter) return;
+                activeLetter.classList.remove('pressed');
+                letter.style.transform = ''; 
+                dragLine.style.opacity = '0';
+                activeLetter = null;
+            };
+
+            letter.addEventListener('pointerup', resetLetter);
+            letter.addEventListener('pointercancel', resetLetter);
+        });
+    </script>
 </body>
 </html>
