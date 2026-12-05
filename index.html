@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVOBODA // OSINT</title>
+    <!-- Подключение шрифтов -->
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- Подключение стилей -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="matrix-bg"></canvas>
+    <svg id="drag-svg">
+        <line id="drag-line" x1="0" y1="0" x2="0" y2="0" />
+    </svg>
+
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <span>//</span> Svoboda
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="main-container">
+        
+        <!-- Левая часть -->
+        <div class="hero-left">
+            <div class="hero-subtitle">LIVE COMMUNITY // ALWAYS WATCHING</div>
+            
+            <div class="title-wrapper">
+                <span class="drag-letter">S</span>
+                <span class="drag-letter">V</span>
+                <span class="drag-letter">O</span>
+                <span class="drag-letter">B</span>
+                <span class="drag-letter">O</span>
+                <span class="drag-letter">D</span>
+                <span class="drag-letter">A</span>
+                <span class="blinking-cursor">_</span>
+            </div>
+
+            <p class="hero-description">
+                Svbooda was leaving, but it always returns...<br><br>
+                Мы всегда уходили с простор комьюнити, но мы всегда возращаемся.<br>
+                Настигаем тех, кто занимается плохими делами.
+            </p>
+
+            <div class="action-buttons">
+                <div class="search-bar">
+                    <input type="text" placeholder="root@svoboda:~#" readonly>
+                    <button class="btn-scan" id="scan-btn">SCAN &rarr;</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Правая часть (Панель) -->
+        <div class="team-panel" id="team-panel">
+            <div class="panel-header">
+                <span>READY 0000 / 1098</span>
+                <span>00:00 ELAPSED</span>
+            </div>
+            
+            <div class="panel-body">
+                <div class="team-section-title">
+                    <span>STAFF</span>
+                    <span>12 ENDPOINTS</span>
+                </div>
+                
+                <div class="team-list">
+                    <a href="https://t.me/muslciants" target="_blank">@muslciants</a>
+                    <a href="https://t.me/TrollAuction" target="_blank">@TrollAuction</a>
+                    <a href="https://t.me/sudimer" target="_blank">@sudimer</a>
+                    <a href="https://t.me/pinive" target="_blank">@pinive</a>
+                    <a href="https://t.me/canusu1" target="_blank">@canusu1</a>
+                    <a href="https://t.me/edwadsss" target="_blank">@edwadsss</a>
+                    <a href="https://t.me/killnetor" target="_blank">@killnetor</a>
+                    <a href="https://t.me/ouraue" target="_blank">@ouraue</a>
+                    <a href="https://t.me/hiforkill" target="_blank">@hiforkill</a>
+                    <a href="https://t.me/oecurs" target="_blank">@oecurs</a>
+                    <a href="https://t.me/ocnuu" target="_blank">@ocnuu</a>
+                    <a href="https://t.me/owmun" target="_blank">@owmun</a>
+                </div>
+
+                <div class="team-section-title">
+                    <span>LONG TAIL</span>
+                    <span>ENDLESS</span>
+                </div>
+                <!-- Полоски -->
+                <div class="long-tail-grid">
+                    <div style="height: 8px; background: #555;"></div><div style="height: 8px; background: #333;"></div><div style="height: 8px; background: #555;"></div><div style="height: 8px; background: #333;"></div><div style="height: 8px; background: #555;"></div><div style="height: 8px; background: #333;"></div><div style="height: 8px; background: #555;"></div><div style="height: 8px; background: #333;"></div><div style="height: 8px; background: #555;"></div><div style="height: 8px; background: #333;"></div>
+                    <div style="height: 8px; background: #333;"></div><div style="height: 8px; background: #555;"></div><div style="height: 8px; background: #333;"></div><div style="height: 8px; background: #555;"></div><div style="height: 8px; background: #333;"></div><div style="height: 8px; background: #555;"></div><div style="height: 8px; background: #333;"></div><div style="height: 8px; background: #555;"></div><div style="height: 8px; background: #333;"></div><div style="height: 8px; background: #555;"></div>
+                </div>
+            </div>
+
+            <div class="about-block">
+                <div class="team-section-title">
+                    <span>CHECKS INCLUDE</span>
+                </div>
+                <p>Telegram: <a href="https://t.me/adpsvoboda" target="_blank">@adpsvoboda</a></p>
+                <p>Discord: <a href="https://discord.gg/Svoboda" target="_blank">discord.gg/Svoboda</a></p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Подключение скриптов -->
+    <script src="script.js"></script>
+</body>
+</html>
