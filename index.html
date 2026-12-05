@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>adpsvoboda.t.me / discord.gg/svoboda</title>
+    <title>adpsvoboda.t.me / discord.gg/svobodaT</title>
     <link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -60,7 +60,7 @@
             padding: 60px 40px;
             max-width: 1400px;
             margin: 0 auto;
-            flex: 1; /* Это свойство прижимает футер к низу */
+            flex: 1;
             width: 100%;
             z-index: 10;
         }
@@ -92,6 +92,7 @@
             display: inline-block;
             transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
             text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+            position: relative;
         }
         .drag-letter.pressed {
             cursor: grabbing;
@@ -99,6 +100,20 @@
             transition: none;
             text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
         }
+
+        /* НОВЫЕ СТИЛИ ДЛЯ МАЛЕНЬКОЙ ШАПКИ */
+        .ny-hat {
+            position: absolute;
+            top: -38px;
+            left: -22px;
+            width: 75px; /* Уменьшили размер */
+            height: 75px;
+            pointer-events: none; 
+            transform: rotate(-30deg); /* Наклонили как на скрине */
+            z-index: 10;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6)); /* Добавили тень для объема */
+        }
+
         .blinking-cursor {
             font-family: 'VT323', monospace;
             font-size: 8rem;
@@ -222,7 +237,6 @@
         }
         .about-block a:hover { text-decoration-style: solid; }
 
-        /* НОВЫЙ БЛОК: Стили для футера */
         .site-footer {
             text-align: center;
             padding: 25px 20px;
@@ -255,14 +269,18 @@
             opacity: 0;
             transition: opacity 0.2s;
         }
+        
+        /* Адаптивность для шапки на телефонах */
         @media (max-width: 1024px) {
             .main-container { grid-template-columns: 1fr; }
             .drag-letter, .blinking-cursor { font-size: 6rem; }
+            .ny-hat { width: 60px; height: 60px; top: -30px; left: -18px; }
         }
         @media (max-width: 768px) {
             .navbar { padding: 15px 20px; }
             .main-container { padding: 30px 20px; }
             .drag-letter, .blinking-cursor { font-size: 4rem; }
+            .ny-hat { width: 45px; height: 45px; top: -22px; left: -12px; }
             .team-list { grid-template-columns: 1fr; }
             .search-bar { flex-direction: column; }
             .search-bar .btn-scan { padding: 12px; }
@@ -287,7 +305,47 @@
             <div class="hero-subtitle">LIVE COMMUNITY // ALWAYS WATCHING</div>
             
             <div class="title-wrapper">
-                <span class="drag-letter">S</span>
+                <!-- Буква S с новой детализированной шапкой -->
+                <span class="drag-letter">
+                    S
+                    <svg class="ny-hat" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <!-- Градиенты для объема -->
+                            <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#e53935"/>
+                                <stop offset="100%" stop-color="#b71c1c"/>
+                            </linearGradient>
+                            <linearGradient id="whiteGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#ffffff"/>
+                                <stop offset="100%" stop-color="#dcdcdc"/>
+                            </linearGradient>
+                        </defs>
+                        
+                        <!-- Пумпон (сзади) -->
+                        <circle cx="78" cy="28" r="14" fill="url(#whiteGrad)"/>
+                        <circle cx="72" cy="20" r="8" fill="#ffffff"/>
+                        <circle cx="86" cy="24" r="7" fill="#ffffff"/>
+                        <circle cx="82" cy="36" r="6" fill="#e0e0e0"/>
+                        
+                        <!-- Основа шапки -->
+                        <path d="M 20 80 C 20 30, 50 10, 78 28 C 65 45, 75 65, 85 80 Z" fill="url(#redGrad)"/>
+                        
+                        <!-- Складки на шапке для реалистичности -->
+                        <path d="M 35 70 Q 45 50 60 40" stroke="#b71c1c" stroke-width="2" fill="none" opacity="0.5"/>
+                        <path d="M 50 75 Q 60 55 75 45" stroke="#b71c1c" stroke-width="2" fill="none" opacity="0.5"/>
+                        
+                        <!-- Белая пушистая опушка -->
+                        <path d="M 15 80 Q 50 100 85 80" stroke="url(#whiteGrad)" stroke-width="16" stroke-linecap="round" fill="none"/>
+                        
+                        <!-- Текстура опушки (кружочки) -->
+                        <circle cx="20" cy="80" r="8" fill="#ffffff"/>
+                        <circle cx="35" cy="87" r="8" fill="#ffffff"/>
+                        <circle cx="50" cy="90" r="8" fill="#e0e0e0"/>
+                        <circle cx="65" cy="87" r="8" fill="#ffffff"/>
+                        <circle cx="80" cy="80" r="8" fill="#e0e0e0"/>
+                    </svg>
+                </span>
+                
                 <span class="drag-letter">V</span>
                 <span class="drag-letter">O</span>
                 <span class="drag-letter">B</span>
@@ -358,7 +416,6 @@
         </div>
     </main>
 
-    <!-- НОВЫЙ БЛОК: Футер -->
     <footer class="site-footer">
         <div class="footer-brand">Svoboda</div>
         <div>upload by musiciant</div>
