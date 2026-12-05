@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@adpsvoboda - discord.gg/svoboda</title>
+    <title>SVOBODA // OSINT</title>
     <link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -60,7 +60,7 @@
             padding: 60px 40px;
             max-width: 1400px;
             margin: 0 auto;
-            flex: 1;
+            flex: 1; /* Это свойство прижимает футер к низу */
             width: 100%;
             z-index: 10;
         }
@@ -221,6 +221,26 @@
             text-decoration-style: dashed;
         }
         .about-block a:hover { text-decoration-style: solid; }
+
+        /* НОВЫЙ БЛОК: Стили для футера */
+        .site-footer {
+            text-align: center;
+            padding: 25px 20px;
+            border-top: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            color: var(--text-dim);
+            font-size: 14px;
+            line-height: 1.6;
+            z-index: 10;
+        }
+        .site-footer .footer-brand {
+            color: var(--accent);
+            font-family: 'VT323', monospace;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
         #drag-svg {
             position: fixed;
             top: 0; left: 0;
@@ -337,6 +357,12 @@
             </div>
         </div>
     </main>
+
+    <!-- НОВЫЙ БЛОК: Футер -->
+    <footer class="site-footer">
+        <div class="footer-brand">Svoboda</div>
+        <div>upload by musiciant</div>
+    </footer>
 
     <script>
         const canvas = document.getElementById('matrix-bg');
