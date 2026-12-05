@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>adpsvoboda.t.me / discord.gg/svoboda</title>
+    <title>SVOBODA // OSINT</title>
     <link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -26,15 +26,19 @@
             position: relative;
             user-select: none;
             line-height: 1.4;
+            cursor: crosshair; 
         }
+        
+        /* КАНВАС ДЛЯ ФОНА (МАТРИЦА) */
         #matrix-bg {
             position: fixed;
             top: 0; left: 0;
             width: 100vw; height: 100vh;
-            z-index: -1;
+            z-index: -1; 
             opacity: 0.15; 
             pointer-events: none;
         }
+
         .navbar {
             display: flex;
             align-items: center;
@@ -76,15 +80,27 @@
             margin-bottom: 20px;
             letter-spacing: 1px;
         }
+        
+        /* Текст слева, ноутбук справа */
+        .title-area {
+            display: flex;
+            align-items: center;
+            justify-content: space-between; 
+            margin-bottom: 20px;
+            position: relative;
+            width: 100%;
+            gap: 20px;
+        }
+
         .title-wrapper {
             display: flex;
             gap: 5px;
-            margin-bottom: 20px;
             flex-wrap: wrap;
             position: relative;
         }
+
         .drag-letter {
-            font-family: 'VT323', monospace;
+            font-family: 'VT323', monospace; 
             font-size: 8rem;
             line-height: 0.8;
             color: var(--accent);
@@ -94,6 +110,7 @@
             text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
             position: relative;
         }
+
         .drag-letter.pressed {
             cursor: grabbing;
             transform: scale(1.2, 0.8);
@@ -101,17 +118,16 @@
             text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
         }
 
-        /* НОВЫЕ СТИЛИ ДЛЯ МАЛЕНЬКОЙ ШАПКИ */
         .ny-hat {
             position: absolute;
             top: -38px;
             left: -22px;
-            width: 75px; /* Уменьшили размер */
+            width: 75px;
             height: 75px;
             pointer-events: none; 
-            transform: rotate(-30deg); /* Наклонили как на скрине */
+            transform: rotate(-30deg);
             z-index: 10;
-            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6)); /* Добавили тень для объема */
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
         }
 
         .blinking-cursor {
@@ -125,13 +141,180 @@
             0%, 100% { opacity: 1; }
             50% { opacity: 0; }
         }
+
+        /* ========================================= */
+        /* 3D НОУТБУК                                */
+        /* ========================================= */
+        .laptop-wrapper {
+            width: 320px;
+            height: 280px;
+            perspective: 1500px; 
+            display: flex;
+            justify-content: flex-end; 
+            align-items: center;
+            margin-left: auto; 
+            margin-right: 20px;
+        }
+
+        .laptop {
+            width: 280px;
+            height: 190px;
+            position: relative;
+            transform-style: preserve-3d;
+            /* ИЗМЕНЕНО: Поворот в другую сторону (rotateZ(30deg)) */
+            transform: rotateX(60deg) rotateZ(30deg); 
+            animation: float 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes float {
+            0% { transform: rotateX(60deg) rotateZ(30deg) translateY(0px); }
+            100% { transform: rotateX(60deg) rotateZ(30deg) translateY(-15px); }
+        }
+
+        /* БАЗА (Клавиатура) */
+        .laptop-base {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            background: linear-gradient(135deg, #2a2a2a, #111);
+            border-radius: 10px 10px 15px 15px;
+            box-shadow: 
+                inset 0 0 0 2px #444,
+                0 20px 30px rgba(0,0,0,0.8);
+            transform-style: preserve-3d;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .keyboard {
+            width: 90%;
+            height: 60%;
+            display: grid;
+            grid-template-columns: repeat(14, 1fr);
+            gap: 3px;
+            margin-top: 10px;
+            transform-style: preserve-3d;
+        }
+
+        .key {
+            background: #1a1a1a;
+            border-radius: 2px;
+            box-shadow: 
+                0 2px 0 #000,
+                0 3px 0 #333,
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            transform: translateZ(2px); 
+        }
+
+        .trackpad {
+            width: 35%;
+            height: 20%;
+            background: #151515;
+            border-radius: 4px;
+            margin-top: 15px;
+            box-shadow: 
+                inset 0 0 5px rgba(0,0,0,0.8),
+                0 1px 0 rgba(255,255,255,0.05);
+            transform: translateZ(1px);
+        }
+
+        /* КРЫШКА (Экран) */
+        .laptop-lid {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            bottom: 100%; 
+            left: 0;
+            background: linear-gradient(135deg, #333, #111);
+            border-radius: 10px 10px 0 0;
+            transform-origin: bottom center;
+            transform: rotateX(-85deg); 
+            box-shadow: 
+                inset 0 0 0 2px #444,
+                0 -10px 20px rgba(0,0,0,0.5);
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform-style: preserve-3d;
+        }
+
+        /* ИЗМЕНЕНО: Черный фон экрана */
+        .screen {
+            width: 100%;
+            height: 100%;
+            background: #000000; /* Черный фон */
+            border-radius: 5px;
+            border: 1px solid #222;
+            box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.05); /* Легкое свечение */
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 15px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px;
+            color: #a0a0a0;
+            line-height: 1.4;
+            transform: translateZ(1px);
+        }
+
+        .screen-text { text-shadow: 0 0 5px rgba(255,255,255,0.5); }
+        .screen-text.white { color: #fff; font-weight: bold; }
+        .screen-text.green { color: #4af626; }
+        
+        .screen-cursor {
+            width: 6px;
+            height: 10px;
+            background: #fff;
+            margin-top: 2px;
+            animation: blink 1s step-end infinite;
+        }
+
+        /* Блик на стекле */
+        .screen::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.03) 50%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hinge {
+            position: absolute;
+            bottom: 0; left: 10%;
+            width: 80%; height: 8px;
+            background: #222;
+            border-radius: 4px;
+            transform: translateZ(3px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.8);
+        }
+        /* ========================================= */
+
         .hero-description {
             font-size: 16px;
             color: var(--text-main);
             max-width: 600px;
-            margin-bottom: 40px;
+            margin-bottom: 25px;
             line-height: 1.6;
+            margin-top: 20px;
         }
+
+        .osint-definition {
+            font-size: 14px;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin-bottom: 40px;
+            padding-left: 15px;
+            border-left: 2px solid var(--border-color);
+            line-height: 1.5;
+            text-align: left;
+        }
+        
         .action-buttons { display: flex; gap: 20px; }
         .search-bar {
             display: flex;
@@ -139,6 +322,8 @@
             background: #000;
             width: 100%;
             max-width: 500px;
+            position: relative;
+            transition: border-color 0.3s;
         }
         .search-bar input {
             background: transparent;
@@ -149,8 +334,9 @@
             font-size: 16px;
             width: 100%;
             outline: none;
-            cursor: pointer;
+            cursor: crosshair;
         }
+        
         .search-bar .btn-scan {
             background: var(--accent);
             color: #000;
@@ -159,18 +345,27 @@
             font-family: 'Share Tech Mono', monospace;
             font-size: 16px;
             font-weight: bold;
-            cursor: pointer;
+            cursor: crosshair;
             transition: background 0.2s;
         }
         .search-bar .btn-scan:hover { background: #ccc; }
-        .team-panel {
+
+        .team-panel, .case-panel {
             border: 1px solid var(--border-color);
             background: rgba(10, 10, 10, 0.85);
             backdrop-filter: blur(10px);
             display: flex;
             flex-direction: column;
-            transition: border-color 0.3s, box-shadow 0.3s;
+            transition: border-color 0.3s, box-shadow 0.3s, transform 0.6s ease-out, opacity 0.6s ease-out;
+            opacity: 0;
+            transform: translateY(30px);
         }
+
+        .team-panel.visible, .case-panel.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         .team-panel.scanning {
             border-color: #ffffff;
             box-shadow: 0 0 20px rgba(255, 255, 255, 0.2), inset 0 0 10px rgba(255, 255, 255, 0.1);
@@ -186,6 +381,7 @@
             letter-spacing: 1px;
         }
         .panel-body { padding: 20px; }
+        
         .team-section-title {
             font-size: 14px;
             color: var(--text-dim);
@@ -195,6 +391,7 @@
             border-bottom: 1px dashed var(--border-color);
             padding-bottom: 5px;
         }
+
         .team-list {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -212,11 +409,14 @@
             align-items: center;
         }
         .team-list a::before { content: '> '; color: var(--text-dim); }
+        
         .team-list a:hover {
             background: #111;
             border-color: var(--border-color);
             color: var(--accent);
+            transform: translateX(5px); 
         }
+
         .long-tail-grid {
             display: grid; 
             grid-template-columns: repeat(10, 1fr); 
@@ -237,6 +437,44 @@
         }
         .about-block a:hover { text-decoration-style: solid; }
 
+        .case-section {
+            padding: 0 40px 40px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .case-panel { margin-bottom: 20px; }
+
+        .case-panel .panel-body {
+            padding: 30px;
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-main);
+            user-select: text;
+        }
+
+        .case-panel .panel-body p { margin-bottom: 20px; }
+        .case-panel .panel-body p:last-child { margin-bottom: 0; }
+
+        .case-author {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px dashed var(--border-color);
+            color: var(--text-dim);
+            font-size: 14px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .case-author a {
+            color: var(--accent);
+            text-decoration: none;
+            margin-left: 5px;
+        }
+        .case-author a:hover { text-decoration: underline; }
+
         .site-footer {
             text-align: center;
             padding: 25px 20px;
@@ -248,10 +486,11 @@
             line-height: 1.6;
             z-index: 10;
         }
+        
         .site-footer .footer-brand {
             color: var(--accent);
             font-family: 'VT323', monospace;
-            font-size: 1.2rem;
+            font-size: 1.5rem;
             letter-spacing: 1px;
         }
 
@@ -270,26 +509,34 @@
             transition: opacity 0.2s;
         }
         
-        /* Адаптивность для шапки на телефонах */
+        /* Адаптивность */
         @media (max-width: 1024px) {
-            .main-container { grid-template-columns: 1fr; }
+            .main-container { grid-template-columns: 1fr; padding-bottom: 30px; }
             .drag-letter, .blinking-cursor { font-size: 6rem; }
             .ny-hat { width: 60px; height: 60px; top: -30px; left: -18px; }
+            .laptop-wrapper { width: 280px; height: 240px; transform: scale(0.85); margin-left: 0; }
+            .case-section { padding: 0 40px 30px 40px; }
         }
         @media (max-width: 768px) {
             .navbar { padding: 15px 20px; }
             .main-container { padding: 30px 20px; }
             .drag-letter, .blinking-cursor { font-size: 4rem; }
             .ny-hat { width: 45px; height: 45px; top: -22px; left: -12px; }
+            .title-area { flex-direction: column; align-items: flex-start; } 
+            .laptop-wrapper { margin: 20px auto 0; transform: scale(0.75); width: 100%; justify-content: center; }
             .team-list { grid-template-columns: 1fr; }
             .search-bar { flex-direction: column; }
             .search-bar .btn-scan { padding: 12px; }
+            .case-section { padding: 0 20px 20px 20px; }
+            .case-panel .panel-body { padding: 20px; font-size: 14px; }
         }
     </style>
 </head>
 <body>
 
+    <!-- Фон -->
     <canvas id="matrix-bg"></canvas>
+
     <svg id="drag-svg">
         <line id="drag-line" x1="0" y1="0" x2="0" y2="0" />
     </svg>
@@ -304,55 +551,70 @@
         <div class="hero-left">
             <div class="hero-subtitle">LIVE COMMUNITY // ALWAYS WATCHING</div>
             
-            <div class="title-wrapper">
-                <!-- Буква S с новой детализированной шапкой -->
-                <span class="drag-letter">
-                    S
-                    <svg class="ny-hat" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <!-- Градиенты для объема -->
-                            <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#e53935"/>
-                                <stop offset="100%" stop-color="#b71c1c"/>
-                            </linearGradient>
-                            <linearGradient id="whiteGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#ffffff"/>
-                                <stop offset="100%" stop-color="#dcdcdc"/>
-                            </linearGradient>
-                        </defs>
-                        
-                        <!-- Пумпон (сзади) -->
-                        <circle cx="78" cy="28" r="14" fill="url(#whiteGrad)"/>
-                        <circle cx="72" cy="20" r="8" fill="#ffffff"/>
-                        <circle cx="86" cy="24" r="7" fill="#ffffff"/>
-                        <circle cx="82" cy="36" r="6" fill="#e0e0e0"/>
-                        
-                        <!-- Основа шапки -->
-                        <path d="M 20 80 C 20 30, 50 10, 78 28 C 65 45, 75 65, 85 80 Z" fill="url(#redGrad)"/>
-                        
-                        <!-- Складки на шапке для реалистичности -->
-                        <path d="M 35 70 Q 45 50 60 40" stroke="#b71c1c" stroke-width="2" fill="none" opacity="0.5"/>
-                        <path d="M 50 75 Q 60 55 75 45" stroke="#b71c1c" stroke-width="2" fill="none" opacity="0.5"/>
-                        
-                        <!-- Белая пушистая опушка -->
-                        <path d="M 15 80 Q 50 100 85 80" stroke="url(#whiteGrad)" stroke-width="16" stroke-linecap="round" fill="none"/>
-                        
-                        <!-- Текстура опушки (кружочки) -->
-                        <circle cx="20" cy="80" r="8" fill="#ffffff"/>
-                        <circle cx="35" cy="87" r="8" fill="#ffffff"/>
-                        <circle cx="50" cy="90" r="8" fill="#e0e0e0"/>
-                        <circle cx="65" cy="87" r="8" fill="#ffffff"/>
-                        <circle cx="80" cy="80" r="8" fill="#e0e0e0"/>
-                    </svg>
-                </span>
-                
-                <span class="drag-letter">V</span>
-                <span class="drag-letter">O</span>
-                <span class="drag-letter">B</span>
-                <span class="drag-letter">O</span>
-                <span class="drag-letter">D</span>
-                <span class="drag-letter">A</span>
-                <span class="blinking-cursor">_</span>
+            <div class="title-area">
+                <!-- Текст SVOBODA -->
+                <div class="title-wrapper">
+                    <span class="drag-letter">
+                        S
+                        <svg class="ny-hat" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#e53935"/>
+                                    <stop offset="100%" stop-color="#b71c1c"/>
+                                </linearGradient>
+                                <linearGradient id="whiteGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="100%" stop-color="#dcdcdc"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="78" cy="28" r="14" fill="url(#whiteGrad)"/>
+                            <circle cx="72" cy="20" r="8" fill="#ffffff"/>
+                            <circle cx="86" cy="24" r="7" fill="#ffffff"/>
+                            <circle cx="82" cy="36" r="6" fill="#e0e0e0"/>
+                            <path d="M 20 80 C 20 30, 50 10, 78 28 C 65 45, 75 65, 85 80 Z" fill="url(#redGrad)"/>
+                            <path d="M 35 70 Q 45 50 60 40" stroke="#b71c1c" stroke-width="2" fill="none" opacity="0.5"/>
+                            <path d="M 50 75 Q 60 55 75 45" stroke="#b71c1c" stroke-width="2" fill="none" opacity="0.5"/>
+                            <path d="M 15 80 Q 50 100 85 80" stroke="url(#whiteGrad)" stroke-width="16" stroke-linecap="round" fill="none"/>
+                            <circle cx="20" cy="80" r="8" fill="#ffffff"/>
+                            <circle cx="35" cy="87" r="8" fill="#ffffff"/>
+                            <circle cx="50" cy="90" r="8" fill="#e0e0e0"/>
+                            <circle cx="65" cy="87" r="8" fill="#ffffff"/>
+                            <circle cx="80" cy="80" r="8" fill="#e0e0e0"/>
+                        </svg>
+                    </span>
+                    
+                    <span class="drag-letter">V</span>
+                    <span class="drag-letter">O</span>
+                    <span class="drag-letter">B</span>
+                    <span class="drag-letter">O</span>
+                    <span class="drag-letter">D</span>
+                    <span class="drag-letter">A</span>
+                    <span class="blinking-cursor">_</span>
+                </div>
+
+                <!-- 3D НОУТБУК (СПРАВА, ПОВЕРНУТ В ДРУГУЮ СТОРОНУ) -->
+                <div class="laptop-wrapper">
+                    <div class="laptop">
+                        <!-- Крышка (Экран) -->
+                        <div class="laptop-lid">
+                            <div class="screen">
+                                <div class="screen-text white">root@svoboda:~# ./start_scan</div>
+                                <div class="screen-text">[+] Initializing OSINT...</div>
+                                <div class="screen-text">[+] Target: 192.168.1.1</div>
+                                <div class="screen-text green">[!] ACCESS GRANTED</div>
+                                <div class="screen-text">Downloading...</div>
+                                <div class="screen-cursor"></div>
+                            </div>
+                        </div>
+
+                        <!-- База (Клавиатура) -->
+                        <div class="laptop-base">
+                            <div class="hinge"></div>
+                            <div class="keyboard" id="keyboard"></div>
+                            <div class="trackpad"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <p class="hero-description">
@@ -360,6 +622,10 @@
                 Мы всегда уходили с простор комьюнити, но мы всегда возращаемся.<br>
                 Настигаем тех, кто занимается плохими делами.
             </p>
+
+            <div class="osint-definition">
+                OSINT (Open Source Intelligence) — это разведка на основе открытых источников, которая позволяет собирать и анализировать информацию о человеке, компании или событии, используя данные, размещённые в общем доступе.
+            </div>
 
             <div class="action-buttons">
                 <div class="search-bar">
@@ -416,23 +682,59 @@
         </div>
     </main>
 
-<div class="about-block" style="border-top: 1px solid var(--border-color); padding: 20px; font-size: 13px; color: var(--text-dim);">
-    <div class="team-section-title">
-        <span>STATEMENT</span>
-    </div>
-    <p>Я узнал, что человек, который общался под ником «Максим», на самом деле носит имя Егор. По имеющейся у меня информации, он приставал к несовершеннолетним девочкам. Я считаю подобное поведение абсолютно недопустимым и не вижу никаких оправданий подобным поступкам.
-Посчитав, что такое поведение не должно оставаться без внимания, я решил самостоятельно выразить своё отношение к произошедшему. Узнав его настоящие данные, я оформил на его домашний адрес доставку интимного товара (дилдо). Таким образом я хотел дать ему понять, что подобные действия не должны оставаться без последствий и что общество не обязано закрывать на них глаза.
-При этом я понимаю, что любые обвинения должны быть тщательно проверены, а виновные — привлечены к ответственности исключительно законным путём. Я не оправдываю приставания к несовершеннолетним и считаю необходимым добиваться справедливости, не переходя границ закона.</p>
-    <p>by - @owmun</p>
-</div>
+    <div class="case-container">
+        <section class="case-section">
+            <div class="case-panel">
+                <div class="panel-header">
+                    <span>CASE №1</span>
+                    <span>CONFIDENTIAL / FILE_01</span>
+                </div>
+                <div class="panel-body">
+                    <p>Я узнал, что человек, который общался под ником «Максим», на самом деле носит имя Егор. По имеющейся у меня информации, он приставал к несовершеннолетним девочкам. Я считаю подобное поведение абсолютно недопустимым и не вижу никаких оправданий подобным поступкам.</p>
+                    
+                    <p>Посчитав, что такое поведение не должно оставаться без внимания, я решил самостоятельно выразить своё отношение к произошедшему. Узнав его настоящие данные, я оформил на его домашний адрес доставку интимного товара (дилдо). Таким образом я хотел дать ему понять, что подобные действия не должны оставаться без последствий и что общество не обязано закрывать на них глаза.</p>
+                    
+                    <p>При этом я понимаю, что любые обвинения должны быть тщательно проверены, а виновные — привлечены к ответственности исключительно законным путём. Я не оправдываю приставания к несовершеннолетним и считаю необходимым добиваться справедливости, не переходя границ закона.</p>
+                    
+                    <div class="case-author">
+                        Написано — <a href="https://t.me/owmun" target="_blank">@owmun</a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+        <section class="case-section">
+            <div class="case-panel">
+                <div class="panel-header">
+                    <span>CASE №2</span>
+                    <span>CONFIDENTIAL / FILE_02</span>
+                </div>
+                <div class="panel-body">
+                    <p>Мы выяснили, что кто‑то украл личность «Музыкант» — сейчас она используется аккаунтом @muslciants. Нам удалось узнать о нём больше: подтвердилось, что он мошенник, и то что его зовут Максим из Казахстана. Мы собрали информацию о нём, а позже он записал видео с извинениями — после этого он ушёл из комьюнити.</p>
+                    
+                    <div class="case-author">
+                        Написано — <a href="https://t.me/muslciants" target="_blank">@muslciants</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
 
     <footer class="site-footer">
         <div class="footer-brand">Svoboda</div>
-        <div>upload by @muslciants</div>
+        <div>upload by musiciant</div>
     </footer>
 
     <script>
+        // --- 1. ГЕНЕРАЦИЯ КЛАВИШ ДЛЯ 3D НОУТБУКА ---
+        const keyboard = document.getElementById('keyboard');
+        for(let i = 0; i < 56; i++) {
+            const key = document.createElement('div');
+            key.classList.add('key');
+            keyboard.appendChild(key);
+        }
+
+        // --- 2. ФОН (MATRIX RAIN) ---
         const canvas = document.getElementById('matrix-bg');
         const ctx = canvas.getContext('2d');
         canvas.width = window.innerWidth;
@@ -446,6 +748,9 @@
         const drops = [];
         for(let x = 0; x < columns; x++) { drops[x] = 1; }
 
+        let mouseX = -1000;
+        let mouseY = -1000;
+
         function drawMatrix() {
             ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -455,19 +760,48 @@
                 const text = Math.random() > 0.9 
                     ? words[Math.floor(Math.random() * words.length)] 
                     : chars[Math.floor(Math.random() * chars.length)];
-                ctx.fillStyle = Math.random() > 0.95 ? '#ffffff' : 'rgba(255, 255, 255, 0.6)';
-                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                let alpha = 0.6;
+                const charX = i * fontSize;
+                const charY = drops[i] * fontSize;
+                const dist = Math.hypot(charX - mouseX, charY - mouseY);
+                
+                if (dist < 150) {
+                    alpha = 1.0; 
+                    ctx.fillStyle = `rgba(255, 255, 255, 1)`;
+                    ctx.shadowBlur = 10; 
+                    ctx.shadowColor = "#ffffff";
+                } else {
+                    ctx.shadowBlur = 0; 
+                    ctx.fillStyle = Math.random() > 0.95 ? `rgba(255, 255, 255, ${alpha})` : `rgba(255, 255, 255, ${alpha * 0.6})`;
+                }
+
+                ctx.fillText(text, charX, charY);
+                
                 if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) { drops[i] = 0; }
                 drops[i]++; 
             }
         }
         setInterval(drawMatrix, 50);
 
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
         window.addEventListener('resize', () => {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
         });
 
+        // --- 3. АНИМАЦИЯ ПОЯВЛЕНИЯ ПАНЕЛЕЙ ---
+        setTimeout(() => {
+            document.querySelectorAll('.team-panel, .case-panel').forEach(panel => {
+                panel.classList.add('visible');
+            });
+        }, 100);
+
+        // --- 4. КНОПКА SCAN ---
         const scanBtn = document.getElementById('scan-btn');
         const teamPanel = document.getElementById('team-panel');
         scanBtn.addEventListener('click', () => {
@@ -475,6 +809,7 @@
             setTimeout(() => { teamPanel.classList.remove('scanning'); }, 800);
         });
 
+        // --- 5. ЖЕЛЕ И ПЕРЕТАСКИВАНИЕ БУКВ ---
         const letters = document.querySelectorAll('.drag-letter');
         const dragLine = document.getElementById('drag-line');
         let activeLetter = null, startX, startY;
